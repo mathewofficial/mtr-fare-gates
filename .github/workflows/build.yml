@@ -16,6 +16,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10'
+      - run: unzip -q fabric-${{ matrix.mc }}.zip
       - run: gradle build --no-daemon --stacktrace
         working-directory: fabric-${{ matrix.mc }}
       - uses: actions/upload-artifact@v4
